@@ -31,13 +31,14 @@ test('unsupported rules and invalid periods are rejected',()=>{
  for(const value of [{year:2031},{year:2025},{kind:'income'},{period:'annual',kind:'employer'},{period:'monthly',index:13},{period:'quarterly',index:5},{period:'annual',index:2},{index:0},{index:1.5}])assert.throws(()=>calculateTaxDue(value));
 });
 test('filters distinguish due year from source period and keep personal carryovers scoped',()=>{
- const carry=filterTaxEvents(TAX_EVENTS,{year:'2027',topic:'all'});assert.equal(carry.length,2);assert(carry.every(e=>e.type==='residual'&&e.period==='Verovuosi 2025'));
- const vat=filterTaxEvents(TAX_EVENTS,{audience:'business',year:'2027',topic:'vat'});assert.equal(vat.length,2);assert(vat.every(e=>e.period.startsWith('Verokausi 2026')));
+ const carry=filterTaxEvents(TAX_EVENTS,{year:'2027',topic:'residual'});assert.equal(carry.length,2);assert(carry.every(e=>e.type==='residual'&&e.period==='Verovuosi 2025'));
+ const vat=filterTaxEvents(TAX_EVENTS,{audience:'business',year:'2027',topic:'vat'});assert.equal(vat.length,12);assert.equal(vat.filter(e=>e.period.startsWith('Verokausi 2026')).length,2);
+ const card=filterTaxEvents(TAX_EVENTS).find(event=>event.id==='verokortti-2027');assert.equal(card.date,'2027-01-01');assert(card.source.startsWith('https://www.vero.fi/'));
  const results=filterTaxEvents(TAX_EVENTS,{year:'2026',month:'12',scope:'future',query:'veronpalautus'},'2026-11-14');assert.equal(results.length,1);assert.equal(results[0].date,'2026-12-03');
  assert.equal(filterTaxEvents(TAX_EVENTS,{year:'2030'}).length,0);
 });
 test('bulk ICS contains every event once with individual alarms and unique UIDs',()=>{
- const list=filterTaxEvents(TAX_EVENTS,{year:'2027'}),text=taxCalendarFile(list,'7',new Date('2026-11-14T00:00Z'));
+ const list=filterTaxEvents(TAX_EVENTS,{year:'2027',topic:'residual'}),text=taxCalendarFile(list,'7',new Date('2026-11-14T00:00Z'));
  assert.equal((text.match(/BEGIN:VCALENDAR/g)||[]).length,1);assert.equal((text.match(/END:VCALENDAR/g)||[]).length,1);assert.equal((text.match(/BEGIN:VEVENT/g)||[]).length,2);assert.equal((text.match(/BEGIN:VALARM/g)||[]).length,2);assert.equal(new Set(text.match(/UID:[^\r]+/g)).size,2);assert(text.includes('DTSTART;VALUE=DATE:20270104'));assert(text.includes('DTEND;VALUE=DATE:20270105'));assert.equal((taxCalendarFile(list,'none').match(/BEGIN:VALARM/g)||[]).length,0);assert.throws(()=>taxCalendarFile([]));
 });
 test('own dates are real, bounded and named; CSV escapes cells',()=>{
@@ -46,7 +47,7 @@ test('own dates are real, bounded and named; CSV escapes cells',()=>{
  assert(taxCSV([{name:'Oma "vero"',date:'2027-01-04'}]).includes('"Oma ""vero"""'));
 });
 test('server-rendered page has source-linked guides, actual dates and one H1',()=>{
- const html=taxPageView(TAX_EVENTS);assert.equal((html.match(/<h1>/g)||[]).length,1);for(const s of ['id="veropaivat"','id="veron-erapaivalaskuri"','id="omat-veropaivat"','Verovuosi','Verohallinnon','Google Kalenteri','/paivamaaralaskuri/'])assert(html.includes(s));assert(!html.includes('KDV'));assert(!html.includes('henkilötunnus<input'));
+ const html=taxPageView(TAX_EVENTS);assert.equal((html.match(/<h1>/g)||[]).length,1);for(const s of ['id="veropaivat"','id="veron-erapaivalaskuri"','id="omat-veropaivat"','Verovuosi','Verohallinnon','Google Kalenteri','/paivamaaralaskuri/'])assert(html.includes(s));assert(html.includes('value="2027" selected'));assert(html.includes('vero-verokortti-2027'));assert(!html.includes('KDV'));assert(!html.includes('henkilötunnus<input'));
 });
 
 test('working-day roll skips the full Easter closure and crosses year-end safely',()=>{assert.equal(nextTaxWorkday('2027-03-26'),'2027-03-30');assert.equal(nextTaxWorkday('2030-04-19'),'2030-04-23');assert.equal(nextTaxWorkday('2026-12-31'),'2026-12-31');assert.equal(nextTaxWorkday('2027-01-01'),'2027-01-04');});

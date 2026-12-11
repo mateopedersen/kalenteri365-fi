@@ -1,7 +1,8 @@
+import {calculateTaxDue,TAX_SOURCES} from './tax-calendar-core.mjs';
 import {taxPageView} from './tax-view.mjs';
 import {PERSONAL_TAX_DATES,ADMISSION_ROUTES,REGIONAL_FLAGS_2027,ELECTION_EVENTS,EXAM_RESULT_EVENTS,SERVICE_SOURCES,CHECKED} from '../assets/finland-services-data.mjs';
 import {serviceGoogleURL} from '../assets/finland-services-core.mjs';
-import {holidays,CITIES,date,iso,add} from './calendar.mjs';
+import {holidays,CITIES} from './calendar.mjs';
 import {esc,art,icon,link} from './ui.mjs';
 const json=d=>JSON.stringify(d).replaceAll('<','\\u003c');
 const dt=d=>new Intl.DateTimeFormat('fi-FI',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00Z'));
@@ -12,13 +13,17 @@ function eventCard(e,group=''){
 }
 function records(data){return `<script type="application/json" id="service-records">${json(data)}</script>`;}
 export function businessTaxDates(){
- const working=d=>{const isHoliday=x=>holidays(x.getUTCFullYear()).some(h=>h.type==='holiday'&&h.date===iso(x));while(d.getUTCDay()===0||d.getUTCDay()===6||isHoliday(d))d=add(d,1);return iso(d);};
- return Array.from({length:12},(_,i)=>{const period=`2026-${String(i+1).padStart(2,'0')}`;return [
-  {id:`vat-${period}`,date:working(date(2026,i+3,12)),name:'Arvonlisävero: ilmoitus ja maksu',type:'business',taxKind:'vat',period:`Verokausi ${period} · kuukausimenettely`,applies:'Kuukausittain arvonlisäveron ilmoittavat yritykset. Päivä on laskettu Vero-ohjeen mukaan; tarkista OmaVeron velvoite.',source:SERVICE_SOURCES.vat,qualifier:'Ohjeesta laskettu eräpäivä'},
-  {id:`employer-${period}`,date:working(date(2026,i+2,12)),name:'Työnantajasuoritusten maksu',type:'business',taxKind:'employer',period:`Verokausi ${period} · kuukausimenettely`,applies:'Kuukausimenettelyn työnantajat. Palkkatietoilmoituksen oma määräaika on eri asia. Tarkista OmaVeron velvoite.',source:SERVICE_SOURCES.employer,qualifier:'Ohjeesta laskettu eräpäivä'},
- ];}).flat();
+ return [2026,2027].flatMap(year=>Array.from({length:12},(_,i)=>{const period=`${year}-${String(i+1).padStart(2,'0')}`;return [
+  {id:`vat-${period}`,date:calculateTaxDue({year,index:i+1}).date,name:'Arvonlisävero: ilmoitus ja maksu',type:'business',taxKind:'vat',period:`Verokausi ${period} · kuukausimenettely`,applies:'Kuukausittain arvonlisäveron ilmoittavat yritykset. Päivä on laskettu Vero-ohjeen mukaan; tarkista OmaVeron velvoite.',source:SERVICE_SOURCES.vat,qualifier:'Ohjeesta laskettu eräpäivä'},
+  {id:`employer-${period}`,date:calculateTaxDue({kind:'employer',year,index:i+1}).date,name:'Työnantajasuoritusten maksu',type:'business',taxKind:'employer',period:`Verokausi ${period} · kuukausimenettely`,applies:'Kuukausimenettelyn työnantajat. Palkkatietoilmoituksen oma määräaika on eri asia. Tarkista OmaVeron velvoite.',source:SERVICE_SOURCES.employer,qualifier:'Ohjeesta laskettu eräpäivä'},
+ ];}).flat());
 }
-export const TAX_EVENTS=[...PERSONAL_TAX_DATES,...businessTaxDates()];
+const TAX_CARD_2027={
+ id:'verokortti-2027',date:'2027-01-01',type:'personal',name:'Vuoden 2027 verokortti tulee voimaan',
+ applies:'Katso palkkasi tai eläkkeesi verokortti OmaVerosta ja tarkista koko vuoden tuloraja. Varmista tarvittaessa, että maksajalla on uusi kortti.',
+ period:'Verovuosi 2027',qualifier:'Verokortin voimaantulo',source:TAX_SOURCES.card,checked:'2026-12-11',
+};
+export const TAX_EVENTS=[...PERSONAL_TAX_DATES,TAX_CARD_2027,...businessTaxDates()];
 export const APPLICATION_EVENTS=[...ADMISSION_ROUTES.flatMap(r=>r.steps.map(s=>({...s,id:r.id+'-'+s.id,route:r.id,applies:`${r.name}. Hakuvuosi ${r.applicationYear}; opinnot alkavat ${r.start.toLocaleLowerCase('fi').replace(/^syksy /,'syksyllä ').replace(/^tammikuu /,'tammikuussa ')}. ${r.audience}.`,source:r.source,checked:CHECKED}))),...EXAM_RESULT_EVENTS];
 export function taxPage(){return taxPageView(TAX_EVENTS);}
 export {admissionsPageView as admissionsPage} from './admissions-view.mjs';

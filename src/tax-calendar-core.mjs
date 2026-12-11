@@ -1,7 +1,8 @@
 import {holidays} from './calendar.mjs';
 import {serviceCalendar} from '../assets/finland-services-core.mjs';
+export const DEFAULT_TAX_YEAR='2027';
 export const TAX_CHECKED='2026-11-14';
-export const TAX_SOURCES={business:'https://www.vero.fi/yritykset-ja-yhteisot/yritys_ja_yhteisoasiakkaiden_tarkeat_paivamaarat/',personal:'https://www.vero.fi/henkiloasiakkaat/henkiloasiakkaan_tarkeat_paivamaarat/',vat:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveron-maksuohjeet/',employer:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/nain-ilmoitat-palkat-ja-tyonantajasuoritukset/',payment:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/omaaloitteiset-verot/maksuohjeet/'};
+export const TAX_SOURCES={card:'https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/verokortti/verokortti-vuodenvaihteessa/',business:'https://www.vero.fi/yritykset-ja-yhteisot/yritys_ja_yhteisoasiakkaiden_tarkeat_paivamaarat/',personal:'https://www.vero.fi/henkiloasiakkaat/henkiloasiakkaan_tarkeat_paivamaarat/',vat:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveron-maksuohjeet/',employer:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/nain-ilmoitat-palkat-ja-tyonantajasuoritukset/',payment:'https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/omaaloitteiset-verot/maksuohjeet/'};
 const validDate=s=>{const d=new Date(s+'T12:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)throw Error('Tarkista päivämäärä.');return d;};
 export function nextTaxWorkday(ds){const base=validDate(ds);while([0,6].includes(base.getUTCDay())||holidays(base.getUTCFullYear()).some(h=>h.type==='holiday'&&h.date===base.toISOString().slice(0,10)))base.setUTCDate(base.getUTCDate()+1);return base.toISOString().slice(0,10);}
 export function calculateTaxDue({kind='vat',period='monthly',year=2027,index=1}={}){
@@ -14,7 +15,7 @@ export function calculateTaxDue({kind='vat',period='monthly',year=2027,index=1}=
  const ds=nextTaxWorkday(original),periodLabel=period==='annual'?'Vuosi '+year:period==='quarterly'?index+'. neljännes '+year:index+'/'+year;
  return {id:`laskettu-${kind}-${period}-${year}-${index}`,date:ds,original,shifted:ds!==original,name:kind==='vat'?'Arvonlisävero: ilmoitus ja maksu':'Työnantajasuoritusten maksu',period:periodLabel,qualifier:'Nykyohjeesta laskettu suunnittelupäivä',applies:periodLabel+'. Tarkista oma verokausi ja velvoite OmaVerosta. Laskuri ei laske palkkatietoilmoituksen määräaikaa eikä huomioi tulevia sääntömuutoksia.',source:TAX_SOURCES[kind],checked:TAX_CHECKED};
 }
-export function filterTaxEvents(events,{audience='personal',year='2026',month='all',topic='all',scope='all',query=''}={},today='2026-01-01'){
+export function filterTaxEvents(events,{audience='personal',year=DEFAULT_TAX_YEAR,month='all',topic='all',scope='all',query=''}={},today=DEFAULT_TAX_YEAR+'-01-01'){
  const norm=s=>String(s).toLocaleLowerCase('fi').normalize('NFD').replace(/[\u0300-\u036f]/g,'');const words=norm(query).trim().split(/\s+/).filter(Boolean);
  return events.filter(e=>(audience==='business'?e.type==='business':e.type!=='business')&&e.date.startsWith(String(year)+'-')&&(month==='all'||Number(e.date.slice(5,7))===Number(month))&&(topic==='all'||(e.type==='business'?e.taxKind===topic:e.type===topic))&&(scope!=='future'||e.date>=today)&&words.every(w=>norm([e.name,e.applies,e.period,e.date].join(' ')).includes(w))).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
 }
