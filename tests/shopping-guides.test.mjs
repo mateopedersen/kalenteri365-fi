@@ -24,7 +24,7 @@ test('Shopping guides expose existing calendar files instead of an asset directo
   assert.ok(!html.includes(JSON.stringify(config.asset)));
   const inline=html.match(/<script type="application\/json" data-shopping-config>(.*?)<\/script>/s);
   const calendar=JSON.parse(inline[1]).calendar;
-  assert.ok(html.includes('data-calendar-download href="'+calendar[2026].download+'"'));
+  assert.ok(html.includes('data-calendar-download href="'+calendar[config.editionYear].download+'"'));
   for(const {download} of Object.values(calendar)){
    assert.match(await fs.readFile(new URL('..'+download,import.meta.url),'utf8'),/^BEGIN:VCALENDAR/);
   }

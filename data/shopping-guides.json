@@ -29,11 +29,11 @@
   "labels": {
     "edition": "OSTAJAN OPAS",
     "checked": "Tarkistettu 16.11.2026",
-    "stores": "Mistä tarjouksia löytyy?",
-    "storeIntro": "Kauppojen omat kampanjasivut ja käytännön erot. Valikoima, saatavuus ja toimituskulut tarkistetaan myyjän sivulta.",
+    "stores": "Kauppojen vuoden 2026 kampanja-arkisto",
+    "storeIntro": "Tämän osion tarjoukset ovat vuodelta 2026. Kaupat tiedottavat vuoden 2027 kampanjoista itse.",
     "visit": "Avaa kampanjasivu",
     "when": "Päivämäärät",
-    "offers": "Tarkistetut esimerkit",
+    "offers": "Hintapoimintoja vuodelta 2026",
     "offerIntro": "Alla olevat hinnat ja ehdot tarkistettiin 16.11.2026. Ne eivät ole reaaliaikainen hinnasto eivätkä lupaus päivän halvimmasta hinnasta.",
     "source": "Myyjän tiedot",
     "reference": "Sivulla näkyvä vertailuhinta",
@@ -94,9 +94,9 @@
       "kind": "friday",
       "slug": "musta-perjantai",
       "name": "Musta perjantai",
-      "title": "Musta perjantai 2026: tarjoukset Suomessa",
-      "description": "Milloin on musta perjantai 2026? Suomen kauppojen kampanjat, Finlaysonin tarjousesimerkki, toimituskulujen vertailu ja päivämäärät vuosille 2027–2030.",
-      "intro": "Musta perjantai on 27.11.2026. Monet kaupat aloittavat alennuskampanjansa jo ennen varsinaista päivää. Tästä oppaasta näet julkaistut kampanjat, niihin kuuluvat tuoteryhmät ja ostoksen kokonaishintaan vaikuttavat kulut.",
+      "title": "Musta perjantai 2027 Suomessa: päivämäärä ja hintavertailu",
+      "description": "Musta perjantai on 26.11.2027. Vertaa Suomen kauppojen loppuhintaa toimituskuluineen ja tutustu vuoden 2026 tarjousarkistoon.",
+      "intro": "Musta perjantai on 26.11.2027. Kirjaa ennen ostospäivää tuotteen malli ja tavallinen hinta toimituskuluineen. Alla olevat esimerkit ovat vuoden 2026 kampanjoista.",
       "lead": "Aloita tarpeesta. Vertaile loppuhintaa.",
       "sections": [
         [
@@ -182,8 +182,8 @@
       ],
       "faq": [
         [
-          "Milloin musta perjantai on vuonna 2026?",
-          "Perjantaina 27.11.2026. Alennusviikko voi alkaa tätä ennen, ja kampanjan kesto vaihtelee myyjän sekä tuotteen mukaan."
+          "Milloin musta perjantai on vuonna 2027?",
+          "Perjantaina 26.11.2027. Jokainen myyjä päättää oman kampanjansa ajankohdan."
         ],
         [
           "Miten musta perjantai eroaa alennusviikosta?",
@@ -204,9 +204,9 @@
       "kind": "monday",
       "slug": "kybermaanantai",
       "name": "Kybermaanantai",
-      "title": "Kybermaanantai 2026: tarjoukset Suomessa",
-      "description": "Kybermaanantai on 30.11.2026. Tarkista Suomen verkkokauppojen kampanjoiden päättyminen, kuponkien ehdot, toimituskulut ja päivämäärät vuoteen 2030.",
-      "intro": "Kybermaanantai on maanantaina 30.11.2026. Vertaa valitsemiesi tuotteiden loppuhintoja, toimitusaikoja ja kampanjaehtoja. Suomessa osa alennusviikon tarjouksista jatkuu maanantaille. Tarkista kuitenkin jokaisen tuotteen tarjous ja sen voimassaolo erikseen.",
+      "title": "Kybermaanantai 2027 Suomessa: päivämäärä ja verkko-ostokset",
+      "description": "Kybermaanantai on 29.11.2027. Vertaa toimituskulut ja kuponkiehdot ja tutustu vuoden 2026 tarjousarkistoon.",
+      "intro": "Kybermaanantai on 29.11.2027. Kun vertaat hintaa perjantaina tallentamaasi tarjoukseen, tarkista sama malli, myyjä ja toimitustapa. Alla olevat esimerkit ovat vuodelta 2026.",
       "lead": "Vertaa ostoskorin loppusummaa.",
       "sections": [
         [
@@ -214,8 +214,8 @@
           "Kybermaanantai on mustaa perjantaita seuraava verkkokaupan kampanjapäivä. Se voi näkyä uusina tarjouksina tai aiemman kampanjan viimeisenä päivänä. Vertaa maanantain ostoskoria siihen, jonka tallensit perjantaina: sama malli, toimitustapa ja maksutapa. Muuten hinnan muutoksesta on vaikea tehdä johtopäätöstä."
         ],
         [
-          "Mikä tarjous jatkuu 30. marraskuuta?",
-          "POWERin julkaistu alennusjakso ulottuu 30.11.2026 asti. Se antaa syyn tarkistaa valikoima maanantaina, mutta yksittäinen tuote voi loppua tai sen oma kampanja päättyä aiemmin. Finlaysonin alennusviikon edut on puolestaan julkaistu jo ennen perjantaita; erillisen maanantaikoodin ehtoja ei tässä oppaassa ole vahvistettu."
+          "Miten tarkistan tarjouksen päättymisen?",
+          "Tarkista tuotekohtainen määräaika myyjän ehdoista. Hinta, saatavuus ja toimituskulut kannattaa kirjata samalla hetkellä."
         ],
         [
           "Tarkista kuponki ennen maksua",
@@ -292,8 +292,8 @@
       ],
       "faq": [
         [
-          "Milloin kybermaanantai on vuonna 2026?",
-          "Maanantaina 30.11.2026. Päivä on kolme päivää saman vuoden mustan perjantain jälkeen."
+          "Milloin kybermaanantai on vuonna 2027?",
+          "Maanantaina 29.11.2027, kolme päivää mustan perjantain jälkeen."
         ],
         [
           "Ovatko tuotteet kybermaanantaina halvempia kuin mustana perjantaina?",
@@ -313,5 +313,7 @@
   ],
   "checked": "2026-11-16",
   "css": "/assets/shopping/guides-26a325597b32.css",
-  "script": "/assets/shopping/guide-23b1b1e4c7b6.js"
+  "script": "/assets/shopping/guide-23b1b1e4c7b6.js",
+  "editionYear": 2027,
+  "updated": "2026-12-11"
 }
