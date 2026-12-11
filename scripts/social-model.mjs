@@ -18,7 +18,7 @@ export function socialModel(route,title,description='',context={}){
  const city=CITIES.find(c=>parts.includes(c[0]))||null;
  let family='tool',ids=[],primaryId=null;
  const add=(id)=>{if(id&&PHOTO_BY_ID.has(id)&&!ids.includes(id))ids.push(id);};
- if(['black-friday','cyber-monday'].includes(base))family='shopping';
+ if(['musta-perjantai','kybermaanantai'].includes(base))family='shopping';
  else if(base==='etusivu'){family='home';add('helsinki');}
  else if(base==='horoskooppi'||base==='horoskooppimerkki')family='zodiac';
  else if(base==='auringonpimennys'||base==='perseidit'||base==='tahtitieteellinen-kalenteri')family='sky';
@@ -67,7 +67,7 @@ export function socialModel(route,title,description='',context={}){
  else if(family==='sky')alt=`${label}: ${base==='auringonpimennys'?'Kuun tumma kiekko peittää Auringon':'kirkkaat tähdet ja meteorien valojuovat'} tähtitaivaan havainnekuvassa.`;
  else if(photoRecords.length)alt=`${label}: ${photoRecords.map(p=>p.alt).join(' ')}`;
  else alt=`${label}: aiheeseen liittyvä sinivalkoinen kolmiulotteinen kuvitus.`;
- if(family==='shopping')alt=`${label}: ostoskassi, kuitti ja päivämäärä ${base==='black-friday'?'26.11.2027':'29.11.2027'} sinivalkoisessa kuvituksessa.`;
+ if(family==='shopping')alt=`${label}: ostoskassi ja päivämäärä ${base==='musta-perjantai'?'26.11.2027':'29.11.2027'} sinivalkoisessa kuvituksessa.`;
  if(base==='kellonsiirto')alt=`${label}: selkeä kellotaulu ja kellon siirtoa kuvaavat nuolet.`;
  if(route.includes('/eduskuntavaalit/'))alt=`${label}: vaaliuurna ja äänestyslippu kolmiulotteisessa kuvituksessa.`;
  return {route,title:label,description,base,locale,family,year,yearText,month,week,city,seed,detail,category:kindGroups[family]||'Arjen työkalut',photos:photoRecords,primaryId,alt};
