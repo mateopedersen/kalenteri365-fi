@@ -26,3 +26,11 @@ test('Double-escaped forest PDF requests land directly on existing originals', (
     assert.equal(readFileSync(new URL(pdf.slice(1), dist)).subarray(0, 5).toString(), '%PDF-');
   }
 });
+
+test('the old shopping directory lands on the two dates, without matching actual files', () => {
+  const dist = new URL('../../dist/', import.meta.url);
+  const rules = readFileSync(new URL('_redirects', dist), 'utf8').split('\n');
+  assert.deepEqual(rules.filter(line => line.startsWith('/assets/shopping/')),
+    ['/assets/shopping/ /musta-perjantai/#sg-dates 301']);
+  assert.ok(readFileSync(new URL('musta-perjantai/index.html', dist), 'utf8').includes('id="sg-dates"'));
+});

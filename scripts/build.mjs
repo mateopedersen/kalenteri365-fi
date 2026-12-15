@@ -1082,7 +1082,7 @@ const legacyMonthRedirect = "/pdf-kalenteri/2026/marraskuu/ /?date=2026-11-01 30
 const touchIcon = "/apple-touch-icon.png /assets/icon-180.png 200\n/apple-touch-icon-precomposed.png /assets/icon-180.png 200\n";
 await fs.writeFile(
   path.join(OUT, "_redirects"),
-  touchIcon + legacyMonthRedirect + blog.map(g=>`/oppaat/${g.slug}/ /blogi/${g.slug}/ 301`).join('\n')+'\n'+Object.entries(aliases)
+  touchIcon + legacyMonthRedirect + "/assets/shopping/ /musta-perjantai/#sg-dates 301\n" + blog.map(g=>`/oppaat/${g.slug}/ /blogi/${g.slug}/ 301`).join('\n')+'\n'+Object.entries(aliases)
     .map(([a, b]) => `/${a} /${b}/ 301`)
     .join("\n") +
     "\n" +

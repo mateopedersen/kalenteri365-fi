@@ -30,7 +30,7 @@ test('all retained image paths are explicit, local and unique', () => {
     social:{src:'/assets/social/' + (path.slice(1,-1).replaceAll('/','-') || 'etusivu') + '-0123456789abcdef0123.jpg'}
   }));
   const rules = legacyImageRedirects(pages, {...previous,artPrefix:'/assets/art-0123456789abcdef/'});
-  assert.equal(rules.length, Object.keys(previous.social).length + previous.artFiles.length);
+  assert.equal(rules.length, Object.values(previous.social).flat().length + previous.artFiles.length);
   assert.equal(new Set(rules.map(line=>line.split(' ')[0])).size, rules.length);
   for (const rule of rules) {
     const [source, target, status] = rule.split(' ');
@@ -38,4 +38,12 @@ test('all retained image paths are explicit, local and unique', () => {
     assert.notEqual(source,target);
     assert.equal(status,'301');
   }
+});
+
+test('multiple retired covers stay on their own page and never redirect a current file', () => {
+  const path = '/koulujen-lomat/';
+  const src = '/assets/social/koulujen-lomat-18249874dd0fd0d16969.jpg';
+  const other = '/assets/social/koulujen-lomat-4c0ad63d5d4a0953d76a.jpg';
+  assert.deepEqual(legacyImageRedirects([{path, indexable:true, social:{src}}], previous),
+    [other + ' ' + src + ' 301']);
 });
