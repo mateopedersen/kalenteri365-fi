@@ -1131,4 +1131,9 @@ const artwork = await runtimeAssets(ROOT, ASSET, OUT, pages);
 const imageRules = legacyImageRedirects(pages, artwork);
 // Pages counts all lines after the first wildcard toward its dynamic rule limit.
 const wildcardRules = Object.entries(aliases).map(([a, b]) => `/${a}/* /${b}/:splat 301`);
-await fs.appendFile(path.join(OUT, '_redirects'), [...imageRules, ...wildcardRules].join('\n') + '\n');
+// Two published forest PDFs were requested with a second layer of URL escaping.
+const recoveredPdfs = ['2027-12', '2028-11'].map(period => {
+  const target = encodeURI(`/lataukset/kalenteri-${period}-metsä.pdf`);
+  return `${encodeURI(target)} ${target} 301`;
+});
+await fs.appendFile(path.join(OUT, '_redirects'), [...imageRules, ...recoveredPdfs, ...wildcardRules].join('\n') + '\n');

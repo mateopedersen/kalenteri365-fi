@@ -15,3 +15,14 @@ test('Pages can parse every redirect before the wildcard limit', () => {
     assert.deepEqual(rules[sources.indexOf(icon)], [icon, '/assets/icon-180.png', '200']);
   }
 });
+
+test('Double-escaped forest PDF requests land directly on existing originals', () => {
+  const dist = new URL('../../dist/', import.meta.url);
+  const rules = readFileSync(new URL('_redirects', dist), 'utf8').trim().split('\n');
+  for (const period of ['2027-12', '2028-11']) {
+    const pdf = `/lataukset/kalenteri-${period}-mets%C3%A4.pdf`;
+    assert.ok(rules.includes(`${encodeURI(pdf)} ${pdf} 301`));
+    assert.ok(!rules.some(line => line.startsWith(pdf + ' ')));
+    assert.equal(readFileSync(new URL(pdf.slice(1), dist)).subarray(0, 5).toString(), '%PDF-');
+  }
+});
