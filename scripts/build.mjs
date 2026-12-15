@@ -1079,11 +1079,11 @@ const aliases = {
 // This historical page has no surviving PDF. Keep the original month reachable in the calendar.
 const legacyMonthRedirect = "/pdf-kalenteri/2026/marraskuu/ /?date=2026-11-01 301\n";
 // Apple devices may request the root icon even with an explicit icon link.
-const touchIcon = "/apple-touch-icon.png /assets/icon-180.png 200\n";
+const touchIcon = "/apple-touch-icon.png /assets/icon-180.png 200\n/apple-touch-icon-precomposed.png /assets/icon-180.png 200\n";
 await fs.writeFile(
   path.join(OUT, "_redirects"),
   touchIcon + legacyMonthRedirect + blog.map(g=>`/oppaat/${g.slug}/ /blogi/${g.slug}/ 301`).join('\n')+'\n'+Object.entries(aliases)
-    .map(([a, b]) => `/${a} /${b}/ 301\n/${a}/* /${b}/:splat 301`)
+    .map(([a, b]) => `/${a} /${b}/ 301`)
     .join("\n") +
     "\n" +
     YEARS.map(
@@ -1129,6 +1129,6 @@ if(functionRoutes.length>100)throw Error('Cloudflare route limit exceeded');
 await fs.writeFile(path.join(OUT,'_routes.json'),JSON.stringify({version:1,include:functionRoutes,exclude:[]}));
 const artwork = await runtimeAssets(ROOT, ASSET, OUT, pages);
 const imageRules = legacyImageRedirects(pages, artwork);
-if (imageRules.length) {
-  await fs.appendFile(path.join(OUT, '_redirects'), imageRules.join('\n') + '\n');
-}
+// Pages counts all lines after the first wildcard toward its dynamic rule limit.
+const wildcardRules = Object.entries(aliases).map(([a, b]) => `/${a}/* /${b}/:splat 301`);
+await fs.appendFile(path.join(OUT, '_redirects'), [...imageRules, ...wildcardRules].join('\n') + '\n');
