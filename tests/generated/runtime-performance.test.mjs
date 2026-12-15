@@ -9,6 +9,9 @@ const read=p=>fs.readFile(new URL(p,root),'utf8');
 test('Every generated page loads an existing reduced, content-versioned stylesheet and application',async()=>{
   const manifest=JSON.parse(await read('reports/runtime-manifest.json'));
   const styles=new Map(manifest.pageStyles.map(s=>[s.src,s]));
+  const catalog=Object.keys(manifest.outputs).find(k=>manifest.outputs[k].entry==='print-catalog-ui.mjs');
+  assert.ok(catalog);
+  const catalogTag='<script type="module" src="/assets/'+catalog+'"></script>';
   for(const p of [...pages,{path:'/404/'}]){
     const file=p.path==='/404/'?'dist/404.html':path.join('dist',p.path,'index.html');
     const html=await read(file);
@@ -20,6 +23,9 @@ test('Every generated page loads an existing reduced, content-versioned styleshe
     assert.ok(selected.bytes<manifest.stylesheet.after*.5,p.path+' loads unrelated page styles');
     assert.ok(html.includes(`<link rel="modulepreload" href="${manifest.script}">`),p.path);
     assert.ok(html.includes(`<script type="module" src="${manifest.script}">`),p.path);
+    const hasCatalog=html.includes(' data-print-catalog ');
+    assert.equal(html.split(catalogTag).length-1,hasCatalog?1:0,p.path);
+    if(hasCatalog)assert.ok(html.indexOf(catalogTag)<html.indexOf('</head>'),p.path);
     if(html.includes('id="astro-form"'))assert.ok(html.includes('href="/assets/astronomy.min.js" as="script"'),p.path);
   }
   for(const style of styles.values())assert.equal((await fs.stat(new URL('dist'+style.src,root))).size,style.bytes);

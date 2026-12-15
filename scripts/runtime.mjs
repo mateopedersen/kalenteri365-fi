@@ -36,6 +36,9 @@ export async function runtimeAssets(ROOT,ASSET,OUT,pages){
   const solarEntry=Object.entries(compiled.metafile.outputs).find(([,value])=>value.entryPoint?.endsWith('solar-fi.mjs'));
   if(!solarEntry)throw Error('Compiled simulation entry was not generated.');
   const solarScript='/assets/runtime/'+path.basename(solarEntry[0]);
+  const catalogEntry=Object.entries(compiled.metafile.outputs).find(([,value])=>value.entryPoint==='print-catalog-ui.mjs');
+  if(!catalogEntry)throw Error('Compiled print catalog entry was not generated.');
+  const catalogScript='/assets/runtime/'+path.basename(catalogEntry[0]);
   const styleCache=new Map();
   for(const p of [...pages,{path:'/404/'}]){
     const file=p.path==='/404/'?path.join(OUT,'404.html'):path.join(OUT,p.path,'index.html');
@@ -58,7 +61,9 @@ export async function runtimeAssets(ROOT,ASSET,OUT,pages){
       .replace('/assets/app.mjs',script).replaceAll('/assets/art/',artPrefix);
     for(const [link] of shoppingLinks)html=html.replace(link,'');
     const hints=`<link rel="modulepreload" href="${script}">`+(html.includes('id="astro-form"')?`<link rel="preload" href="/assets/astronomy.min.js" as="script"><link rel="modulepreload" href="${solarScript}">`:'');
-    html=html.replace('</head>',hints+'</head>');
+    // Load the same module the app imports, once, before DOMContentLoaded.
+    const catalog=html.includes(' data-print-catalog ')?'<script type="module" src="'+catalogScript+'"></script>':'';
+    html=html.replace('</head>',hints+catalog+'</head>');
     await fs.writeFile(file,html);
   }
   await fs.writeFile(path.join(ROOT,'reports/runtime-manifest.json'),JSON.stringify({
