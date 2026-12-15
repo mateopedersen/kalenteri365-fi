@@ -46,6 +46,7 @@ import {holidayReading,remainingHolidaySources} from '../src/holiday-reading.mjs
 import {holidaySummary} from '../src/holiday-summaries.mjs';
 import {examCalendar} from './exams.mjs';
 import {runtimeAssets} from './runtime.mjs';
+import {legacyImageRedirects} from './legacy-images.mjs';
 import {planSheet} from '../src/plan-sheet.mjs';
 import {plannerCards,generatePlannerSet} from './planner-downloads.mjs';
 import {shiftPlanner} from '../src/shift-ui.mjs';
@@ -1126,4 +1127,8 @@ await fs.writeFile(path.join(ROOT,'functions/advertising-routes.js'),'// Generat
 const functionRoutes=[...new Set(['/api/*','/horoskooppi/*','/sv/*','/black-friday/*','/cyber-monday/*',...advertisingPaths.map(p=>p==='/'?'/':'/'+p.split('/')[1]+'*')])];
 if(functionRoutes.length>100)throw Error('Cloudflare route limit exceeded');
 await fs.writeFile(path.join(OUT,'_routes.json'),JSON.stringify({version:1,include:functionRoutes,exclude:[]}));
-await runtimeAssets(ROOT,ASSET,OUT,pages);
+const artwork = await runtimeAssets(ROOT, ASSET, OUT, pages);
+const imageRules = legacyImageRedirects(pages, artwork);
+if (imageRules.length) {
+  await fs.appendFile(path.join(OUT, '_redirects'), imageRules.join('\n') + '\n');
+}

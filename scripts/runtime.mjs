@@ -68,4 +68,5 @@ export async function runtimeAssets(ROOT,ASSET,OUT,pages){
     shareIcons:{src:shareSpritePath,bytes:shareSprite.length},
     script,outputs:Object.fromEntries(Object.entries(compiled.metafile.outputs).map(([name,value])=>[name,{bytes:value.bytes,entry:value.entryPoint||null}]))
   },null,2));
+  return {artPrefix, artFiles};
 }
