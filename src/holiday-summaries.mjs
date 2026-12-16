@@ -1,6 +1,7 @@
 // Short directory introductions drawn from the existing sourced holiday articles.
 // Calendar dates and legal classifications continue to come from calendar.mjs.
 const summaries = {
+  'eduskuntavaalit': 'Äänestäjät valitsevat kansanedustajat uuteen eduskuntaan. Tarkista ennakkoäänestyksen ajankohdat ja vaalipäivän äänestyspaikka.',
   'kalevalan-paiva': 'Kalevalan ja suomalaisen kulttuurin päivä muistuttaa kansalliseepoksesta ja sen taustalla olevasta runonlauluperinteestä.',
   'minna-canthin-paiva': 'Minna Canthin ja tasa-arvon päivä yhdistää kirjallisuuden, koulutuksen ja yhteiskunnallisen vaikuttamisen.',
   'agricolan-paiva': 'Suomen kielen päivänä muistetaan Mikael Agricolaa ja suomen kirjakielen kehitystä. Päivä on myös Elias Lönnrotin syntymäpäivä.',

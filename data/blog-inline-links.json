@@ -1,5 +1,148 @@
 [
   {
+    "slug": "eduskuntavaalit-2027-aanestyspaiva",
+    "links": [
+      {
+        "section": 0,
+        "paragraph": 1,
+        "text": "huhtikuun 2027 kalenteri",
+        "href": "/kalenteri/2027/huhtikuu/",
+        "sha256": "d46c55cc2de6dedab618860231e85611b2e86955c50976a9d9d43558fa50f34c"
+      },
+      {
+        "section": 0,
+        "paragraph": 2,
+        "text": "Helsingin kaupungin vaalisivulla",
+        "href": "https://www.hel.fi/fi/paatoksenteko-ja-hallinto/osallistu-ja-vaikuta/osallistu-paatoksentekoon/vaalit-ja-aanestaminen/eduskuntavaalit-2027",
+        "sha256": "d74f7f1c03a7e0ff3ac6baa23b3116bf680bbab9cd52ecc355a777d2f852590a"
+      },
+      {
+        "section": 1,
+        "paragraph": 1,
+        "text": "viikkokalenteriin",
+        "href": "/viikkokalenteri/",
+        "sha256": "06ab9accdb31e8a7e07254f6a9ce0e8d38a5fb6fa7a154a5e26a656273ac3cdb"
+      },
+      {
+        "section": 1,
+        "paragraph": 2,
+        "text": "työvuorosuunnittelija",
+        "href": "/tyovuorosuunnittelija/",
+        "sha256": "4b1b2558581c9e5c5012f72b300748ec70ec22ef8776c7c3d9ef06fdf112d8bb"
+      },
+      {
+        "section": 1,
+        "paragraph": 2,
+        "text": "Tiistaina illalla alkava yövuoro",
+        "href": "/blogi/yovuoron-kalenteri/",
+        "sha256": "4b1b2558581c9e5c5012f72b300748ec70ec22ef8776c7c3d9ef06fdf112d8bb"
+      },
+      {
+        "section": 3,
+        "paragraph": 2,
+        "text": "Suomi.fi-palvelun äänestysohje",
+        "href": "https://www.suomi.fi/kansalaiselle/oikeudet-ja-osallistuminen-yhteiskuntaan/vaikuttaminen-ja-vapaaehtoistyo/opas/aanestaminen/aanestaminen-eduskuntavaaleissa",
+        "sha256": "13caaee5464e48f166b0085158160d98deb2ecbbf4ef15d60d8d45e7a7950e5f"
+      },
+      {
+        "section": 7,
+        "paragraph": 1,
+        "text": "Jaettuun perhekalenteriin",
+        "href": "/blogi/perheen-viikko/",
+        "sha256": "4ee94944ac2e4c9a2e84eae48643200591f96ebe8fffb74c2b403d7a98fe6297"
+      },
+      {
+        "section": 8,
+        "paragraph": 1,
+        "text": "vuoden 2027 vaalikalenterista",
+        "href": "/juhlapyhat/eduskuntavaalit/",
+        "sha256": "5b71afad10a5afe3d9e4cf272986483c2eaf3bb396fa2777acffc13e62748a98"
+      }
+    ]
+  },
+  {
+    "slug": "itsenaisyyspaiva-2027-liputus-ja-kynttilat",
+    "links": [
+      {
+        "section": 0,
+        "paragraph": 1,
+        "text": "kolmen päivän viikonloppu",
+        "href": "/blogi/pitkan-vapaan-suunnittelu/",
+        "sha256": "fb518bb7947ce2392bd1777007fe1b32212ac8b6b890850f88247c3f49343db8"
+      },
+      {
+        "section": 0,
+        "paragraph": 2,
+        "text": "Tulosta joulukuun kalenteri",
+        "href": "/kalenteri/2027/joulukuu/",
+        "sha256": "206b37304271109846fbca7fdb4704ffeb6c396afcd5ad30ab27a1c83604d24d"
+      },
+      {
+        "section": 1,
+        "paragraph": 0,
+        "text": "6. joulukuuta 1917",
+        "href": "https://almanakka.helsinki.fi/fi/liputus-ja-juhlapaivat/",
+        "sha256": "b109d3b3ddc2d33026849a1759c3b93eaeca34d98394f3050e500bdf3a67b5e8"
+      },
+      {
+        "section": 2,
+        "paragraph": 0,
+        "text": "virallinen liputuspäivä",
+        "href": "/blogi/liputuspaiva-vai-pyhapaiva/",
+        "sha256": "658c9aaee8bf76e2473a10366e634b36249785e3234230aa1687e7878f260d32"
+      },
+      {
+        "section": 2,
+        "paragraph": 0,
+        "text": "Liputusasetuksen neljännessä pykälässä",
+        "href": "https://www.finlex.fi/fi/lainsaadanto/1978/383",
+        "sha256": "658c9aaee8bf76e2473a10366e634b36249785e3234230aa1687e7878f260d32"
+      },
+      {
+        "section": 3,
+        "paragraph": 0,
+        "text": "Ylen selvitys kahden kynttilän perinteestä",
+        "href": "https://yle.fi/a/74-20260897",
+        "sha256": "e13666cb494637635ac12d3319cd56e37b32dfb16af1e366b3c36f313ea419a3"
+      },
+      {
+        "section": 3,
+        "paragraph": 2,
+        "text": "vakaan, palamattoman alustan",
+        "href": "https://tukes.fi/-/tunnelmoi-turvallisesti-yksikin-kynttilapalosta-aiheutuva-kuolema-on-liikaa",
+        "sha256": "cc0299b79541e6a5eae0a2491c5f68c61cc2982bdb41a3aedfd04568292b6757"
+      },
+      {
+        "section": 4,
+        "paragraph": 0,
+        "text": "auringonnousu ja auringonlasku",
+        "href": "/auringonnousu-ja-lasku/",
+        "sha256": "6c7ba2620c37f2361572609eb72a51f0afc22fd17b83b26468aa9c9dc0488eef"
+      },
+      {
+        "section": 5,
+        "paragraph": 0,
+        "text": "Presidentin kanslian historiikin",
+        "href": "https://www.presidentti.fi/presidentinlinnan-itsenaisyyspaivan-vastaanottojen-historiaa/",
+        "sha256": "6fb087490dbfaf4e317b2a0e6919da52631cb06b80dce9fc6c439e64bfc14253"
+      },
+      {
+        "section": 6,
+        "paragraph": 0,
+        "text": "Perhekalenteriin",
+        "href": "/perhekalenteri/",
+        "sha256": "bcd5378a290021b3d0a6b84b2d2ce6ec867865f52096cc70d92500fbde997ffe"
+      },
+      {
+        "section": 7,
+        "paragraph": 0,
+        "text": "karkausvuoden helmikuu",
+        "href": "/blogi/karkausvuosi-2028/",
+        "sha256": "9a172583c90fe09b079cc79f49b3396d929da18e512139f821f0f9a2bdd96a44"
+      }
+    ]
+  },
+  {
     "slug": "viikkonumerot",
     "links": [
       {

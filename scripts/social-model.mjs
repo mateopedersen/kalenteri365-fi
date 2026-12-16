@@ -69,6 +69,6 @@ export function socialModel(route,title,description='',context={}){
  else alt=`${label}: aiheeseen liittyvä sinivalkoinen kolmiulotteinen kuvitus.`;
  if(family==='shopping')alt=`${label}: ostoskassi ja päivämäärä ${base==='musta-perjantai'?'26.11.2027':'29.11.2027'} sinivalkoisessa kuvituksessa.`;
  if(base==='kellonsiirto')alt=`${label}: selkeä kellotaulu ja kellon siirtoa kuvaavat nuolet.`;
- if(route.includes('/eduskuntavaalit/'))alt=`${label}: vaaliuurna ja äänestyslippu kolmiulotteisessa kuvituksessa.`;
+ if(!primaryId && route.includes('/eduskuntavaalit/'))alt=`${label}: vaaliuurna ja äänestyslippu kolmiulotteisessa kuvituksessa.`;
  return {route,title:label,description,base,locale,family,year,yearText,month,week,city,seed,detail,category:kindGroups[family]||'Arjen työkalut',photos:photoRecords,primaryId,alt};
 }

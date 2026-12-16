@@ -161,7 +161,7 @@ export async function renderSocial(m,out){
  }
  else if(m.family==='sky')scene=skyScene(m);
  else if(m.family==='seasons')scene=await seasonScene(out,m);
- else if(m.base==='eduskuntavaalit'||m.route.includes('/eduskuntavaalit/'))scene=electionScene();
+ else if(!m.photos.length && (m.base==='eduskuntavaalit'||m.route.includes('/eduskuntavaalit/')))scene=electionScene();
  else if(m.base==='kellonsiirto')scene=clockScene();
  else if(m.photos.length)scene=await featurePhoto(m);
  else scene=background()+toolScene({base:m.base,seed:m.seed});

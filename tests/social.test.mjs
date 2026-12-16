@@ -28,7 +28,8 @@ test('City, school and institution covers use the actual mapped place',()=>{
 test('Holiday photos and article hero photos cannot be replaced by related-card photos',()=>{
  assert.equal(model('/juhlapyhat/jouluaatto/').primaryId,'holiday-topic-jouluaatto');
  assert.equal(model('/blogi/auringon-ajat/').primaryId,'rovaniemi');
- assert.equal(model('/juhlapyhat/eduskuntavaalit/').primaryId,null);
+ assert.equal(model('/juhlapyhat/eduskuntavaalit/').primaryId,'holiday-eduskuntavaalit');
+ assert.match(model('/juhlapyhat/eduskuntavaalit/').alt,/Eduskuntatalon/);
  assert.equal(model('/kylvokalenteri/avomaankurkku/').primaryId,'crop-kurkku');
 });
 test('Finnish social metadata contain matching image dimensions, alt and preview permissions',()=>{

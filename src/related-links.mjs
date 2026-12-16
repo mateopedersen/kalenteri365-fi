@@ -12,6 +12,8 @@ const calendarFamilies = new Set(['kalenteri', 'kuukausikalenteri', 'pdf-kalente
 const publicDays = new Set(['juhlapyhat', 'liputuspaivat', 'merkkipaivat']);
 
 const BLOG_RELATED = {
+  'eduskuntavaalit-2027-aanestyspaiva': ['juhlapyhat/eduskuntavaalit', 'kalenteri/2027/huhtikuu', 'viikkokalenteri'],
+  'itsenaisyyspaiva-2027-liputus-ja-kynttilat': ['juhlapyhat/itsenaisyyspaiva', 'liputuspaivat/2027/joulukuu', 'pitkat-viikonloput'],
   'viikkonumerot': ['viikkonumerot', 'viikkokalenteri', 'kalenteri'],
   'juhannus-suomessa': ['juhlapyhat/juhannuspaiva', 'pitkat-viikonloput', 'lomasuunnittelija'],
   'perheen-viikko': ['perhekalenteri', 'viikkokalenteri', 'koulujen-lomat'],
@@ -115,6 +117,8 @@ function slotsFor(bits) {
   if (base === 'pitkat-viikonloput') return [hub('lomasuunnittelija'), period('juhlapyhat', year), guide('pitkan-vapaan-suunnittelu')];
   if (publicDays.has(base)) {
     if (base === 'juhlapyhat' && second && !year) {
+      if (second === 'eduskuntavaalit') return [hub('juhlapyhat'), guide('eduskuntavaalit-2027-aanestyspaiva'), hub('liputuspaivat')];
+      if (second === 'itsenaisyyspaiva') return [hub('juhlapyhat'), guide('itsenaisyyspaiva-2027-liputus-ja-kynttilat'), hub('liputuspaivat')];
       const article = /paasiai|pitkaperjantai|helatorstai|helluntai/.test(second) ? 'paasiaisen-paivamaara' : /juhannus/.test(second) ? 'juhannus-suomessa' : 'liputuspaiva-vai-pyhapaiva';
       return [hub('juhlapyhat'), guide(article), hub('merkkipaivat')];
     }

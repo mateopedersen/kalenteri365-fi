@@ -25,7 +25,7 @@ test('A contextual link keeps its year, month or observing city',()=>{
  assert.equal(contextualTarget('juhlapyhat','/viikkokalenteri/2027/viikko-1/'),'/juhlapyhat/2027/');
 });
 
-test('All 20 blog articles have source-bound, literal and distinct inline destinations',()=>{
+test('All blog articles have source-bound, literal and distinct inline destinations',()=>{
  assert.equal(annotations.length,blog.length);
  for(const g of blog){
   const links=annotations.find(a=>a.slug===g.slug)?.links;assert.ok(links?.length>=3,g.slug);
