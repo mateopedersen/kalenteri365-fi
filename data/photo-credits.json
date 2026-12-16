@@ -3363,5 +3363,43 @@
     "caption": "Linnunrata ja meteoreja Paranalin observatorion yllä Chilessä elokuussa 2010.",
     "changes": "Kuva on pienennetty ja muunnettu WebP-muotoon. Korteissa kuvaa voidaan rajata. Kuvan käyttöehdot säilyvät samoina.",
     "reviewedAt": "2026-12-16"
+  },
+  {
+    "id": "arki-koululoma",
+    "kind": "editorial",
+    "name": "Talvinen Helsinki",
+    "src": "/assets/photos/arki-koululoma.webp",
+    "author": "Pekka Vyhtinen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wintertime_sledding_in_Sinebrychoff_park,_Helsinki,_Finland,_2021.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Wintertime_sledding_in_Sinebrychoff_park%2C_Helsinki%2C_Finland%2C_2021.jpg",
+    "sourceSha256": "a2ea9b9094b53d6612768de8ee2b2571189e12b8ccc31b5c0e5cd2f30d3ec98a",
+    "sha256": "8502d8b0464e1fcd425048c6aee565e5e2a83ac11e1140f09f35bcce8829e2a8",
+    "width": 1050,
+    "height": 700,
+    "alt": "Pulkkamäki Helsingin Sinebrychoffin puistossa tammikuussa 2021. Taustalla näkyy puiston laidalla sijaitseva taidemuseo.",
+    "caption": "Pulkkamäki Helsingin Sinebrychoffin puistossa tammikuussa 2021. Taustalla näkyy puiston laidalla sijaitseva taidemuseo.",
+    "changes": "Kuva on pienennetty ja muunnettu WebP-muotoon. Korteissa kuvaa voidaan rajata. Kuvan käyttöehdot säilyvät samoina.",
+    "reviewedAt": "2026-12-16"
+  },
+  {
+    "id": "arki-karkauspaiva",
+    "kind": "editorial",
+    "name": "Karkauspäivä kalenterissa",
+    "src": "/assets/photos/arki-karkauspaiva.webp",
+    "author": "Fluff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calendar-leapyeardate.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Calendar-leapyeardate.jpg",
+    "sourceSha256": "60028d1009e01495350c7e7d2e9962cf240b02b5458b2f76614c6dbaee7247af",
+    "sha256": "d18edc914c41d38d3d2c0cd7cfbb0dafaf8fef56486bbacd80bcb171e5411de3",
+    "width": 1050,
+    "height": 700,
+    "alt": "Kierreselkäinen viikkokalenteri on auki helmi- ja maaliskuun vaihteen kohdalta. Helmikuun viimeinen päivä on 29.",
+    "caption": "Kierreselkäinen viikkokalenteri on auki helmi- ja maaliskuun vaihteen kohdalta. Helmikuun viimeinen päivä on 29.",
+    "changes": "Kuva on pienennetty ja muunnettu WebP-muotoon. Korteissa kuvaa voidaan rajata. Kuvan käyttöehdot säilyvät samoina.",
+    "reviewedAt": "2026-12-16"
   }
 ]

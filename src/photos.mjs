@@ -7,4 +7,4 @@ if(!p.src.endsWith('.webp'))return `<img class="${esc(className)}" src="${p.src}
 const variants=new Map([[Math.min(320,p.width),p.src.replace('.webp','-320.webp')],[Math.min(640,p.width),p.src.replace('.webp','-640.webp')],[p.width,p.src]]),srcset=[...variants].map(([w,src])=>src+' '+w+'w').join(', ');
 return `<img class="${esc(className)}" src="${p.width<640?p.src:p.src.replace('.webp','-640.webp')}" srcset="${srcset}" sizes="${sizes}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" ${lazy?'loading="lazy"':'fetchpriority="high"'} decoding="async">`;
 }
-export function placeCover(id,name){if(!photos.some(p=>p.id===id))return '';return `<figure class="place-cover">${photo(id,{lazy:false})}<figcaption>${esc(name)}</figcaption></figure>`;}
+export function placeCover(id,name){if(!photos.some(p=>p.id===id))return '';return `<figure class="place-cover">${photo(id,{lazy:false})}<figcaption>${esc(name)} <a class="place-cover-credit" href="/valokuvat-ja-lisenssit/#kuva-${esc(id)}">Kuva ja lisenssi</a></figcaption></figure>`;}

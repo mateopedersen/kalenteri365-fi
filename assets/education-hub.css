@@ -25,3 +25,27 @@
 @media(max-width:800px){.university-calendar-guide>.university-guide-steps{grid-template-columns:1fr;gap:24px}.university-overview-copy .university-lead{font-size:18px}}
 @media(max-width:480px){.university-overview-copy p,.university-year-copy p,.university-next-step{font-size:16px}.university-year-nav .btn{flex:1 1 130px}.university-overview-copy,.university-year-copy{margin-block:18px}}
 @media print{.university-year-nav,.university-calendar-guide,.university-next-step{display:none!important}}
+
+.education-hub .education-holiday-intro {
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: 22px 32px;
+}
+.education-holiday-intro > * { min-width: 0; }
+.education-holiday-intro h1 { text-wrap: balance; hyphens: none; overflow-wrap: anywhere; }
+.education-holiday-photo { margin: 0; }
+.education-holiday-photo img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.education-holiday-photo figcaption { margin: 9px 0 0; color: #365471; font-size: 13px; line-height: 1.55; }
+.education-holiday-photo a, .education-holiday-comparison a { color: #073f72; text-decoration: underline; text-underline-offset: 3px; }
+.education-holiday-comparison { grid-column: 1/-1; padding-top: 14px; border-top: 1px solid #c4d6e4; }
+.education-holiday-comparison h2 { font-size: clamp(20px,2vw,24px); margin: 0 0 10px; }
+.education-holiday-comparison ul { padding: 0; display: flex; list-style: none; gap: 8px 32px; flex-wrap: wrap; margin: 0; }
+.education-holiday-comparison li { display: flex; gap: 3px 10px; flex-wrap: wrap; line-height: 1.55; color: #224562; }
+.education-holiday-comparison li a { font-weight: 750; }
+.education-holiday-comparison p { margin: 8px 0 0; max-width: 98ch; font-size: 15px; }
+@media (max-width: 750px) {
+  .education-hub .education-holiday-intro { grid-template-columns: minmax(0,1fr); padding: 18px; gap: 15px; }
+  .education-holiday-photo img { aspect-ratio: 2.15; object-fit: cover; object-position: 50% 65%; }
+  .education-holiday-comparison ul { display: grid; }
+  .education-holiday-comparison li { font-size: 15px; }
+}
+@media print { .education-holiday-photo, .education-holiday-comparison { display: none; } }

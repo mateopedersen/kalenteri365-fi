@@ -27,7 +27,7 @@ function checkPhoto(html, file, path) {
 test('Every Finnish holiday, flag calendar, commemoration, school break and date feature has a local, attributed photograph',()=>{
   const events = new Map(YEARS.flatMap(year=>holidays(year)).map(e=>['/juhlapyhat/'+e.slug+'/',e.slug]));
   const schoolRoutes = new Set(schools.schoolCalendars.filter(r=>r.status==='published_by_provider' && r.winterBreak?.length===2).map(r=>'/koulujen-lomat/'+r.municipality.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')+'/'+r.academicYear.replace('/','-')+'/'));
-  const features = new Set(['/nimipaivat/','/syntymapaivakalenteri/','/kausimuistutukset/','/kellonsiirto/','/tahtitieteellinen-kalenteri/','/musta-perjantai/','/kybermaanantai/','/perseidit/','/auringonpimennys/','/kuunpimennys/']);
+  const features = new Set(['/paivalaskuri/','/karkausvuosi/','/nimipaivat/','/syntymapaivakalenteri/','/kausimuistutukset/','/kellonsiirto/','/tahtitieteellinen-kalenteri/','/musta-perjantai/','/kybermaanantai/','/perseidit/','/auringonpimennys/','/kuunpimennys/']);
   for (const path of routes) {
     if (path !== '/juhlapyhat/' && /^\/(juhlapyhat|merkkipaivat|liputuspaivat|pitkat-viikonloput)\//.test(path)) features.add(path);
   }
@@ -40,6 +40,18 @@ test('Every Finnish holiday, flag calendar, commemoration, school break and date
     assert.ok(photo, path);
     const record = checkPhoto(html, photo, path);
     if (events.has(path)) assert.ok(record.applicableSlugs.includes(events.get(path)),path);
+  }
+  const school = page('/koulujen-lomat/');
+  assert.ok(school.includes('22.2.2027–26.2.2027, viikko 8') && school.includes('8.3.2027–12.3.2027, viikko 10'));
+  const photo = school.match(/<header class="education-hub-intro[^>]+>[\s\S]*?<figure class="education-holiday-photo"><img [^>]*src="([^"]+)"/)?.[1];
+  assert.ok(photo);
+  assert.equal(checkPhoto(school,photo,'/koulujen-lomat/').id,'arki-koululoma');
+  for (const path of routes) {
+    if (!/^\/koulujen-lomat\/[a-z]+\/$/.test(path)) continue;
+    const html = page(path);
+    const src = html.match(/<figure class="place-cover"><img [^>]*src="([^"]+)"/)?.[1];
+    assert.ok(src,path);
+    checkPhoto(html,src,path);
   }
   const directory = page('/juhlapyhat/');
   for(const path of events.keys()) assert.ok(directory.includes('href="'+path+'"'),path);
