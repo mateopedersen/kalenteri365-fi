@@ -187,3 +187,24 @@
 .holiday-topic .holiday-topic-copy .topic-open { margin-top:auto; }
 .holiday-topic-link:focus-visible { outline:3px solid #0055a6; outline-offset:-3px; border-radius:20px; }
 .holiday-topic-link:hover h3 { color:#0055a6; text-decoration:underline; text-underline-offset:4px; }
+@media screen {
+  main :is(.vacation-two,.tool-finder,.birthday-filters,.tax-export-bar) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range]),select,.date-swap,.personal-icon-button,.btn) {
+    box-sizing: border-box;
+    min-height: 48px;
+  }
+  main :is(.form-grid,#lab-reverse-form,.vacation-two,.birthday-filters,.tax-export-bar,.family-settings,.tool-finder) { align-items: end; }
+  main :is(#lab-reverse-form,.vacation-two,.form-grid) > label { align-content: end; }
+  main .personal-week-toolbar .personal-date { margin-block: 0; }
+  main .tax-export-bar .btn { padding-block: 8px; }
+  main .date-fields .date-swap { margin-bottom: 0; }
+  main :is(.solar-settings,.personal-week-toolbar,.personal-task-form,.form-grid,.family-settings) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=file],[type=range]),select,.personal-icon-button,.btn) {
+    box-sizing: border-box;
+    min-height: 50px !important;
+  }
+  main .date-fields .date-swap,
+  main .date-option-grid :is(input:not([type=checkbox]),select),
+  main :is(#date-add,#date-diff) .btn { min-height: 52px !important; padding-block: 8px; }
+}
+@media screen and (max-width: 900px) {
+  main .tax-export-bar > div { flex-basis: 100%; }
+}
