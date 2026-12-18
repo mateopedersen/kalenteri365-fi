@@ -208,3 +208,30 @@
 @media screen and (max-width: 900px) {
   main .tax-export-bar > div { flex-basis: 100%; }
 }
+@media screen {
+  main .pension-selector-grid > label {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  main .pension-selector-grid :is(input,select) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  main :is(.form-grid,.personal-week-toolbar,.personal-task-form,.family-settings,.benefit-own-fields,.date-fields) input:is([type=date],[type=time],[type=week]) {
+    padding-block: 7px;
+    box-sizing: border-box;
+  }
+  main .benefit-own-fields :is(input[type=date],select) { min-height: 50px; }
+}
+@media screen and (max-width: 600px) {
+  main .pension-selector-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media screen {
+  main .date-fields input[type=date] { min-height: 52px; }
+}
+@media screen {
+  main .pension-selector-grid select { overflow: hidden; text-overflow: ellipsis; }
+}
