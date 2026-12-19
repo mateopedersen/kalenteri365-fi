@@ -114,6 +114,7 @@ import {
   toolCards,
   tools,
   calTable,
+  holidayMonthCalendar,
   skyline,
   art,
 } from "../src/ui.mjs";
@@ -682,7 +683,7 @@ for (const y of YEARS) {
                 "Kuukauden päivät",
                 "<p>Tähän luokkaan ei kuulu merkittyjä päiviä tässä kuukaudessa.</p>",
               )) +
-          `<section class="calendar-panel" style="margin-top:25px">${calTable(y, m)}</section>` +
+          `<section class="calendar-panel" style="margin-top:25px">${holidayMonthCalendar(y, m)}</section>` +
           sourceNote(),
         "page",
         { year: y, month: m },

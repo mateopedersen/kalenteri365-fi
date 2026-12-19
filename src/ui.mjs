@@ -461,6 +461,15 @@ export const TOOL_ART = {
 };
 export const toolCards = (list = tools) =>
   `<div class="cards">${list.map(([s, t, d, i, _group, href, visual]) => link(href || `/${s}/`, `<span class="tile-icon">${visual || art(TOOL_ART[s] || i)}</span><div class="tool-copy"><h3>${t}</h3><p>${d}</p></div><span class="card-arrow">${icon("arrow")}</span>`, "tool-card")).join("")}</div>`;
+export function holidayMonthCalendar(y, m) {
+  const visible = new Set(monthGrid(y, m).flat().map(d => iso(d)));
+  const items = holidays(y).filter(h => visible.has(h.date)).map(h =>
+    `<li><time datetime="${h.date}">${fi(new Date(h.date + "T00:00:00Z"))}</time>${link("/juhlapyhat/" + h.slug + "/", esc(h.name))}</li>`
+  );
+  const agenda = items.length ? `<ul class="holiday-month-links" aria-label="Kalenterin merkinnät">${items.join("")}</ul>` : "";
+  return `${calTable(y, m)}${agenda}`;
+}
+
 export function calTable(
   y,
   m,

@@ -411,3 +411,59 @@
 @media screen {
   #sisalto .calendar-table .cal-event.eve { color: #775021; }
 }
+
+@media screen {
+  #sisalto .studio-project-actions .studio-file-button input[type="file"] { min-height: 0; margin: 0; padding: 0; }
+  #sisalto .tool-card .tool-copy p { hyphens: none; }
+}
+@media screen and (max-width: 820px) {
+  #sisalto .shift-summary { grid-template-columns: repeat(auto-fit,minmax(min(100%,148px),1fr)); }
+}
+@media screen {
+@container calendar-space (min-width: 421px) and (max-width: 990px) {
+  #calendar-view[data-calendar-mode="month"]:has(.calendar-month-agenda) > .calendar-table td { height: 78px; }
+  #calendar-view[data-calendar-mode="month"]:has(.calendar-month-agenda) > .calendar-table td .cal-event { display: none; }
+  #calendar-view .calendar-cell-count { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 5px; color: #385e86; font-size: 9px; font-weight: 700; line-height: 1.2; }
+  #calendar-view .calendar-cell-count::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3a6d9f; }
+  #calendar-view .holiday .calendar-cell-count { color: #972b40; }
+  #calendar-view .holiday .calendar-cell-count::before { background: #b3475a; }
+  .calendar-month-agenda { display: block; border: 1px solid #d5e1ed; border-radius: 11px; margin: 15px 2px 0; background: #f7faff; }
+  .calendar-month-agenda summary { display: flex; align-items: center; gap: 8px; padding: 12px 10px; color: #173d65; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; border-radius: 11px; }
+  .calendar-month-agenda summary::-webkit-details-marker { display: none; }
+  .calendar-month-agenda summary > .icon { width: 17px; height: 17px; flex: 0 0 17px; }
+  .calendar-month-agenda summary > .icon:last-child { margin-left: auto; width: 12px; flex-basis: 12px; transition: transform .15s; }
+  .calendar-month-agenda[open] summary > .icon:last-child { transform: rotate(90deg); }
+  .calendar-agenda-total { padding: 2px 6px; background: #e2ecf8; border-radius: 5px; font-size: 10px; }
+  .calendar-month-agenda ul { list-style: none; padding: 0 10px 4px; margin: 0; }
+  .calendar-month-agenda li { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 9px; align-items: start; padding: 10px 0; border-top: 1px solid #dfe8f2; }
+  .calendar-month-agenda .calendar-agenda-date { display: grid; place-content: center; min-height: 40px; padding: 4px 2px; border: 1px solid #c9dbef; border-radius: 8px; background: #fff; color: #16497c; font-size: 15px; font-weight: 900; line-height: 1.2; }
+  .calendar-month-agenda .calendar-agenda-date small { font-size: 10px; font-weight: 700; }
+  .calendar-month-agenda .calendar-agenda-date[aria-pressed=true] { color: white; border-color: #0c417c; background: #0c417c; }
+  .calendar-month-agenda li .cal-event { display: block; width: 100%; border: 0; text-align: left; padding: 4px 0; background: none; font-size: 12px; font-weight: 700; line-height: 1.5; margin: 0; overflow-wrap: anywhere; color: #244f69; }
+  .calendar-month-agenda li .cal-event.holiday { color: #972b40; }
+  .calendar-month-agenda li .cal-event:hover { text-decoration: underline; }
+}
+}
+.holiday-month-links { display: none; }
+@media screen and (max-width: 1000px) {
+  #sisalto :is(.calendar-panel,.work-overview-calendar):has(> .holiday-month-links) > .calendar-table a.cal-event { display: none; }
+  #sisalto :is(.calendar-panel,.work-overview-calendar):has(> .holiday-month-links) td:has(a.cal-event)::after {
+    content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: #145489; margin: 5px auto;
+  }
+  #sisalto .holiday-month-links { display: grid; list-style: none; margin: 14px 0 0; padding: 0; }
+  #sisalto .holiday-month-links li {
+    display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: baseline;
+    padding: 12px 0; border-top: 1px solid #d5e1ed; font-size: 14px;
+  }
+  #sisalto .holiday-month-links time { color: #16497c; font-variant-numeric: tabular-nums; }
+  #sisalto .holiday-month-links a { color: #0c417c; font-weight: 700; overflow-wrap: break-word; }
+}
+@media screen and (max-width: 420px) {
+  #sisalto .holiday-month-links li { grid-template-columns: 1fr; gap: 3px; }
+}
+@media screen and (max-width: 400px) {
+  #sisalto .contact-mail .contact-email { font-size: 17px; }
+}
+@media screen and (min-width: 721px) and (max-width: 900px) {
+  #sisalto .legal-section .legal-table-wrap :is(th,td) { padding-inline: 8px; font-size: 14px; }
+}
