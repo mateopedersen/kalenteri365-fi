@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import catalog from '../../data/calendar-packages.json' with {type:'json'};
 
 test('Pages can parse every redirect before the wildcard limit', () => {
   const rules = readFileSync(new URL('../../dist/_redirects', import.meta.url), 'utf8')
@@ -19,8 +20,11 @@ test('Pages can parse every redirect before the wildcard limit', () => {
 test('Double-escaped forest PDF requests land directly on existing originals', () => {
   const dist = new URL('../../dist/', import.meta.url);
   const rules = readFileSync(new URL('_redirects', dist), 'utf8').trim().split('\n');
-  for (const period of ['2027-12', '2028-11']) {
-    const pdf = `/lataukset/kalenteri-${period}-mets%C3%A4.pdf`;
+  const forest = catalog.calendars.filter(item => item.style === 'metsä');
+  assert.equal(forest.length, 52);
+  for (const {stem} of forest) {
+    const pdf = encodeURI(`/lataukset/${stem}.pdf`);
+    assert.ok(rules.includes(`${encodeURI(pdf.toLowerCase())} ${pdf} 301`));
     assert.ok(rules.includes(`${encodeURI(pdf)} ${pdf} 301`));
     assert.ok(!rules.some(line => line.startsWith(pdf + ' ')));
     assert.equal(readFileSync(new URL(pdf.slice(1), dist)).subarray(0, 5).toString(), '%PDF-');
@@ -33,4 +37,23 @@ test('the old shopping directory lands on the two dates, without matching actual
   assert.deepEqual(rules.filter(line => line.startsWith('/assets/shopping/')),
     ['/assets/shopping/ /musta-perjantai/#sg-dates 301']);
   assert.ok(readFileSync(new URL('musta-perjantai/index.html', dist), 'utf8').includes('id="sg-dates"'));
+});
+
+test('retired shares and styles follow their own page in the current release', () => {
+  const root = new URL('../../dist/', import.meta.url);
+  const redirects = readFileSync(new URL('_redirects',root),'utf8').trim().split('\n').map(s => s.split(' '));
+  for (const [old,route] of [
+    ['social/2f5ee574e5e598ab8bf5.jpg','kalenteri/2029/kesakuu'],
+    ['social/juhlapyhat-minna-canthin-paiva-c06924f4e65e6e247c87.jpg','juhlapyhat/minna-canthin-paiva'],
+    ['site-runtime.382d900daf8ac48e.css','koulujen-lomat'],
+    ['site-runtime.3aa9fffb70fd7a59.css','etuuksien-maksupaivat'],
+    ['site-runtime.7ed715f6abb2a727.css','usein-kysyttya'],
+  ]) {
+    const path = '/assets/' + old;
+    const html = readFileSync(new URL(route+'/index.html',root),'utf8');
+    const to = redirects.find(rule => rule[0] === path)?.[1] || path;
+    assert.ok(html.includes(to), route);
+    assert.ok(readFileSync(new URL(to.slice(1),root)).length > 1000);
+    assert.ok(!redirects.some(rule => rule[0] === to));
+  }
 });

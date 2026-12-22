@@ -1133,11 +1133,35 @@ if(functionRoutes.length>100)throw Error('Cloudflare route limit exceeded');
 await fs.writeFile(path.join(OUT,'_routes.json'),JSON.stringify({version:1,include:functionRoutes,exclude:[]}));
 const artwork = await runtimeAssets(ROOT, ASSET, OUT, pages);
 const imageRules = legacyImageRedirects(pages, artwork);
+// Prior URL-INVENTORY.csv (f1ac83e) used only the digest, without a slug.
+const juneCover = pages.find(p => p.path === '/kalenteri/2029/kesakuu/' && p.indexable).social.src;
+imageRules.push('/assets/social/2f5ee574e5e598ab8bf5.jpg ' + juneCover + ' 301');
+// Exact bundles reproduced from 1e348ad. Follow the same page-specific
+// stylesheet on each build, never override a currently emitted asset.
+const oldStyles = {
+  '382d900daf8ac48e': '/koulujen-lomat/',
+  '3aa9fffb70fd7a59': '/etuuksien-maksupaivat/',
+  '7ed715f6abb2a727': '/usein-kysyttya/',
+};
+const currentFiles = new Set(await fs.readdir(ASSET));
+for (const [id, route] of Object.entries(oldStyles)) {
+  const name = 'site-runtime.' + id + '.css';
+  if (currentFiles.has(name)) continue;
+  const source = await fs.readFile(path.join(OUT, route, 'index.html'), 'utf8');
+  const current = source.match(/href="(\/assets\/site-runtime\.[a-f0-9]{16}\.css)"/)?.[1];
+  if (!current || !currentFiles.has(path.basename(current))) throw Error('Missing styles for ' + route);
+  imageRules.push('/assets/' + name + ' ' + current + ' 302');
+}
 // Pages counts all lines after the first wildcard toward its dynamic rule limit.
 const wildcardRules = Object.entries(aliases).map(([a, b]) => `/${a}/* /${b}/:splat 301`);
-// Two published forest PDFs were requested with a second layer of URL escaping.
-const recoveredPdfs = ['2027-12', '2028-11'].map(period => {
-  const target = encodeURI(`/lataukset/kalenteri-${period}-metsä.pdf`);
-  return `${encodeURI(target)} ${target} 301`;
-});
+// Some crawlers escape the percent sign again. Resolve either case of
+// UTF-8 escapes only for actual PDFs, without redirecting the real file.
+const recoveredPdfs = [];
+for (const file of (await fs.readdir(path.join(OUT, 'lataukset'))).sort()) {
+  if (!/^kalenteri-\d{4}(?:-\d{2})?-metsä\.pdf$/u.test(file.normalize('NFC'))) continue;
+  const target = encodeURI('/lataukset/' + file.normalize('NFC'));
+  for (const variant of [target, target.toLowerCase()]) {
+    recoveredPdfs.push(`${encodeURI(variant)} ${target} 301`);
+  }
+}
 await fs.appendFile(path.join(OUT, '_redirects'), [...imageRules, ...recoveredPdfs, ...wildcardRules].join('\n') + '\n');

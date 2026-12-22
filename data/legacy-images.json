@@ -177,7 +177,10 @@
     "/auringonnousu-ja-lasku/mikkeli/": "3f11b503d4bc9f9cb1db",
     "/auringonnousu-ja-lasku/mikkeli/2027/": "cdf6eae3f89c2cc65b32",
     "/auringonnousu-ja-lasku/mikkeli/2028/": "d43506b7326ef223bd9d",
-    "/auringonnousu-ja-lasku/mikkeli/2029/": "f6615d6eb191b87d81cf",
+    "/auringonnousu-ja-lasku/mikkeli/2029/": [
+      "f6615d6eb191b87d81cf",
+      "95144c1079ca6ccd3013"
+    ],
     "/auringonnousu-ja-lasku/mikkeli/2030/": "9b16e7ed1a34f9c14118",
     "/auringonnousu-ja-lasku/oulu/": "1bff45e4ce9e9513b6c0",
     "/auringonnousu-ja-lasku/oulu/2027/": "5444f85f1a0c34c3aeb3",
@@ -242,7 +245,10 @@
     "/juhlapyhat/2028/": "5ac941c3d159e195be63",
     "/juhlapyhat/2028/heinakuu/": "af0b08af4f4f64a5db44",
     "/juhlapyhat/2028/tammikuu/": "6ac5b56c0584478d6040",
-    "/juhlapyhat/2029/": "b75483497752729acb7d",
+    "/juhlapyhat/2029/": [
+      "b75483497752729acb7d",
+      "a9a7cc34a8431faf3cb3"
+    ],
     "/juhlapyhat/2030/": "309b0e7be356ccec539d",
     "/juhlapyhat/agricolan-paiva/": "576a65d6bc8a5e6e1c78",
     "/juhlapyhat/aitienpaiva/": "036c1cea78fda626a2b7",
@@ -250,6 +256,7 @@
     "/juhlapyhat/kaatuneitten-muistopaiva/": "d4188ba2427006a2583f",
     "/juhlapyhat/kansainvalinen-romanipaiva/": "f2a0c7a98cbc51ad99a9",
     "/juhlapyhat/laskiaistiistai/": "a0f8c1e5c7650263e8b5",
+    "/juhlapyhat/minna-canthin-paiva/": "c06924f4e65e6e247c87",
     "/juhlapyhat/naistenpaiva/": "b83923b4ef7ccfd7d058",
     "/juhlapyhat/suomen-luonnon-paiva/": "ea193bbe9338cd1c72d0",
     "/juhlapyhat/tapaninpaiva/": "131ebe81328cdc071aa7",
@@ -257,7 +264,10 @@
     "/kalenteri/2027/": "254639f38277af634684",
     "/kalenteri/2028/": "15a5c62a17c0fffe269d",
     "/kalenteri/2028/elokuu/": "935f02aa7f69f907be45",
-    "/kalenteri/2029/": "3978778ff7f4fcf32e40",
+    "/kalenteri/2029/": [
+      "3978778ff7f4fcf32e40",
+      "fb3229462cd59b21831c"
+    ],
     "/kalenteri/2030/": "ca542860b825965cc105",
     "/kalenteri/2030/heinakuu/": "5bf174fe3098cea8463f",
     "/koulujen-lomat/": [
@@ -416,7 +426,10 @@
     "/kuun-nousu-ja-lasku/rovaniemi/": "c71725071a65e2564ba7",
     "/kuun-nousu-ja-lasku/rovaniemi/2027/": "8bbc110c39685e1820b7",
     "/kuun-nousu-ja-lasku/rovaniemi/2028/": "0d119700e4f93e225480",
-    "/kuun-nousu-ja-lasku/rovaniemi/2029/": "fc58a71c918a2385d545",
+    "/kuun-nousu-ja-lasku/rovaniemi/2029/": [
+      "fc58a71c918a2385d545",
+      "a75977c2b6bb85da8f26"
+    ],
     "/kuun-nousu-ja-lasku/rovaniemi/2030/": "310e9feb075d61348549",
     "/kuun-nousu-ja-lasku/salo/": "1db915328a47a48e74e9",
     "/kuun-nousu-ja-lasku/salo/2027/": "879c2a94e052a7cf80be",
@@ -611,6 +624,8 @@
     "/pitkat-viikonloput/2029/": "900aec57c54be620868e",
     "/pitkat-viikonloput/2030/": "65f05f2232e1dcabea88",
     "/tahtitieteellinen-kalenteri/": "c7723f13285fa14e2846",
+    "/tyopaivat/2027/elokuu/": "b1eca3af6aa5afae0f1b",
+    "/tyopaivat/2029/": "650499df73731a9f1000",
     "/viikkokalenteri/2028/viikko-27/": "adff30bc00d2ca90838d",
     "/vuodenajat/": "f1d35df3b53de1c7b726",
     "/yliopistojen-kalenterit/": "0b519ca6bdf570533186",
