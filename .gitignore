@@ -3,6 +3,8 @@ node_modules
 *.log
 reports/
 assets/fonts/*.ttf
+!assets/fonts/Lato-Regular.ttf
+!assets/fonts/Lato-Bold.ttf
 assets/fonts/*.woff2
 
 .download-cache.tar.gz
