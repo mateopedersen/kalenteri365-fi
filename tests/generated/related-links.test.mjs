@@ -55,7 +55,10 @@ test('missing specific targets fall back to the same subject hub', () => {
 
 test('all published blog articles have topic-specific routes', () => {
   const articles = records.filter(page => /^\/blogi\/.+\/$/.test(page.path));
-  assert.equal(articles.length, 22);
+  const published = JSON.parse(readFileSync(new URL('../../data/blog.json', import.meta.url), 'utf8'));
+  assert.deepEqual(articles.map(a => a.path).sort(), published.map(a => '/blogi/' + a.slug + '/').sort());
+  assert.deepEqual(related('/blogi/yhdistyksen-kokouskalenteri-2027/'), ['/kalenteri/2027/', '/viikkokalenteri/', '/tyhja-kalenteri/']);
+  assert.deepEqual(related('/blogi/mokin-varauskalenteri-kesa-2027/'), ['/kalenteri/2027/kesakuu/', '/perhekalenteri/', '/lomasuunnittelija/']);
   assert.deepEqual(related('/blogi/eduskuntavaalit-2027-aanestyspaiva/'), ['/juhlapyhat/eduskuntavaalit/', '/kalenteri/2027/huhtikuu/', '/viikkokalenteri/']);
   assert.deepEqual(related('/blogi/itsenaisyyspaiva-2027-liputus-ja-kynttilat/'), ['/juhlapyhat/itsenaisyyspaiva/', '/liputuspaivat/2027/joulukuu/', '/pitkat-viikonloput/']);
   assert.ok(new Set(articles.map(page => related(page.path).join('|'))).size >= 18);

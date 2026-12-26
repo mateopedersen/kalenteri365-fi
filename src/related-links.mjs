@@ -12,6 +12,8 @@ const calendarFamilies = new Set(['kalenteri', 'kuukausikalenteri', 'pdf-kalente
 const publicDays = new Set(['juhlapyhat', 'liputuspaivat', 'merkkipaivat']);
 
 const BLOG_RELATED = {
+  'yhdistyksen-kokouskalenteri-2027': ['kalenteri/2027', 'viikkokalenteri', 'tyhja-kalenteri'],
+  'mokin-varauskalenteri-kesa-2027': ['kalenteri/2027/kesakuu', 'perhekalenteri', 'lomasuunnittelija'],
   'eduskuntavaalit-2027-aanestyspaiva': ['juhlapyhat/eduskuntavaalit', 'kalenteri/2027/huhtikuu', 'viikkokalenteri'],
   'itsenaisyyspaiva-2027-liputus-ja-kynttilat': ['juhlapyhat/itsenaisyyspaiva', 'liputuspaivat/2027/joulukuu', 'pitkat-viikonloput'],
   'viikkonumerot': ['viikkonumerot', 'viikkokalenteri', 'kalenteri'],
