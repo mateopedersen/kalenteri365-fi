@@ -1,5 +1,71 @@
 [
   {
+    "slug": "yhdistyksen-kokouskalenteri-2027",
+    "links": [
+      {
+        "section": 1,
+        "paragraph": 0,
+        "text": "vuoden 2027 kalenteri",
+        "href": "/kalenteri/2027/",
+        "sha256": "9c9d47bc44e842cdc3e54165d0da328593f652bec1373fb6e878b5c70ea8035e"
+      },
+      {
+        "section": 5,
+        "paragraph": 0,
+        "text": "lokakuun 2027 kalenteri",
+        "href": "/kalenteri/2027/lokakuu/",
+        "sha256": "e1e0b03aa530e01dd63b970ea9b89b92e76d6a5fea94cb9d26c43af3f1e278d9"
+      },
+      {
+        "section": 6,
+        "paragraph": 1,
+        "text": "viikkokalenteri",
+        "href": "/viikkokalenteri/",
+        "sha256": "f6215b8953dd7782146d93ea9efac1877529678d5474cce7d8b15bbed36eba60"
+      },
+      {
+        "section": 3,
+        "paragraph": 1,
+        "text": "Yliopiston almanakkatoimiston katsaus vuoden 2027 arkivapaisiin",
+        "href": "https://almanakka.helsinki.fi/ajankohtaista/arkivapaat-2027",
+        "sha256": "df430504d9b901477b07ebd5ded33c65a64492c88c8679ca18079b25f8c1a2ce"
+      }
+    ]
+  },
+  {
+    "slug": "mokin-varauskalenteri-kesa-2027",
+    "links": [
+      {
+        "section": 1,
+        "paragraph": 0,
+        "text": "kesäkuun 2027 kalenteri",
+        "href": "/kalenteri/2027/kesakuu/",
+        "sha256": "b1e3ca758259adddad2bd9e9ff4fbbd2b07b234a9b35bc65188e8cdba9b80834"
+      },
+      {
+        "section": 4,
+        "paragraph": 0,
+        "text": "tyhjä kalenteripohja",
+        "href": "/tyhja-kalenteri/",
+        "sha256": "53550308bd72025aa828c99cf8fcc6cd1352808d1c92755d2160a93a9ddbc0a8"
+      },
+      {
+        "section": 1,
+        "paragraph": 1,
+        "text": "Juhannusaatto",
+        "href": "/blogi/juhannus-suomessa/",
+        "sha256": "7fc32a62d930191d5c16f1993678fd0026e6e13c20aa28580c2ccbea342c99b4"
+      },
+      {
+        "section": 4,
+        "paragraph": 2,
+        "text": "W3C:n ohje tekstin kontrastista",
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "sha256": "690593dbff6e5e7f4d50c244b82c7d1ab071ef53ea69452fe7b4288b22cf4cd3"
+      }
+    ]
+  },
+  {
     "slug": "eduskuntavaalit-2027-aanestyspaiva",
     "links": [
       {
