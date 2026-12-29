@@ -45,6 +45,9 @@ test('retired shares and styles follow their own page in the current release', (
   for (const [old,route] of [
     ['social/2f5ee574e5e598ab8bf5.jpg','kalenteri/2029/kesakuu'],
     ['social/juhlapyhat-minna-canthin-paiva-c06924f4e65e6e247c87.jpg','juhlapyhat/minna-canthin-paiva'],
+    ['runtime/app-ZF62UWMT.js','kuukalenteri'],
+    ['site-runtime.4b23855f53317eed.css','kuukalenteri'],
+    ['social/auringonnousu-ja-lasku-mikkeli-2030-c0e95083a961a155e780.jpg','auringonnousu-ja-lasku/mikkeli/2030'],
     ['site-runtime.382d900daf8ac48e.css','koulujen-lomat'],
     ['site-runtime.3aa9fffb70fd7a59.css','etuuksien-maksupaivat'],
     ['site-runtime.7ed715f6abb2a727.css','usein-kysyttya'],

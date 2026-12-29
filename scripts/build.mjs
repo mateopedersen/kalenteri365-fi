@@ -1138,7 +1138,12 @@ const juneCover = pages.find(p => p.path === '/kalenteri/2029/kesakuu/' && p.ind
 imageRules.push('/assets/social/2f5ee574e5e598ab8bf5.jpg ' + juneCover + ' 301');
 // Exact bundles reproduced from 1e348ad. Follow the same page-specific
 // stylesheet on each build, never override a currently emitted asset.
+const oldApp = '/assets/runtime/app-ZF62UWMT.js';
+if (artwork.script !== oldApp && !(await fs.readdir(path.join(ASSET, 'runtime'))).includes(path.basename(oldApp))) {
+  imageRules.push(oldApp + ' ' + artwork.script + ' 302');
+}
 const oldStyles = {
+  '4b23855f53317eed': '/kuukalenteri/',
   '382d900daf8ac48e': '/koulujen-lomat/',
   '3aa9fffb70fd7a59': '/etuuksien-maksupaivat/',
   '7ed715f6abb2a727': '/usein-kysyttya/',
