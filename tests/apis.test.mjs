@@ -44,3 +44,24 @@ test('all twelve refreshed detail pages retain the artwork of the current releas
   }
  }
 });
+
+test('Short forecast outages retry once within the same deadline and respect backoff', async()=>{
+ for(const [status,headers,limit] of [[503,{},2],[429,{},1],[503,{'Retry-After':'30'},1]]){
+   let calls=0;
+   const result=await weatherResponse(new Request('https://kalenteri365.fi/api/weather?place=oulu'),
+     {now:t,fetchImpl:async()=>{calls++;return new Response(null,{status,headers});}});
+   assert.equal(result.status,503);
+   assert.equal(result.headers.get('Cache-Control'),'no-store');
+   assert.equal(calls,limit);
+ }
+ const attempts=[];
+ const result=await getWeather('oulu',{now:t,fetchImpl:async(url,options)=>{
+   attempts.push(options.signal);
+   if(attempts.length===1)throw new TypeError('connection reset');
+   return Response.json(forecast);
+ }});
+ assert.equal(attempts.length,2);
+ assert.equal(attempts[0],attempts[1]);
+ assert.equal(result.value.city,'oulu');
+ assert.equal(result.value.temperature,4.5);
+});

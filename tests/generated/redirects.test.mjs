@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import catalog from '../../data/calendar-packages.json' with {type:'json'};
 
 test('Pages can parse every redirect before the wildcard limit', () => {
@@ -26,6 +26,7 @@ test('Double-escaped forest PDF requests land directly on existing originals', (
     const pdf = encodeURI(`/lataukset/${stem}.pdf`);
     assert.ok(rules.includes(`${encodeURI(pdf.toLowerCase())} ${pdf} 301`));
     assert.ok(rules.includes(`${encodeURI(pdf)} ${pdf} 301`));
+    assert.ok(rules.includes(pdf.replace('%C3%A4', '%C3%83%C2%A4') + ' ' + pdf + ' 301'));
     assert.ok(!rules.some(line => line.startsWith(pdf + ' ')));
     assert.equal(readFileSync(new URL(pdf.slice(1), dist)).subarray(0, 5).toString(), '%PDF-');
   }
@@ -59,4 +60,19 @@ test('retired shares and styles follow their own page in the current release', (
     assert.ok(readFileSync(new URL(to.slice(1),root)).length > 1000);
     assert.ok(!redirects.some(rule => rule[0] === to));
   }
+});
+
+test('Case-folded script paths resolve directly to the same bundle', () => {
+  const dist = new URL('../../dist/', import.meta.url);
+  const rules = readFileSync(new URL('_redirects', dist), 'utf8').split('\n');
+  const files = readdirSync(new URL('assets/runtime/', dist));
+  for (const file of files.filter(file => file.endsWith('.js'))) {
+    if (files.includes(file.toLowerCase())) continue;
+    const target = '/assets/runtime/' + file;
+    assert.ok(rules.includes(target.toLowerCase() + ' ' + target + ' 301'), target);
+    assert.ok(!rules.some(line => line.startsWith(target + ' ')));
+  }
+  const retired = '/assets/runtime/app-ZF62UWMT.js';
+  const oldRule = rules.find(line => line.startsWith(retired + ' '));
+  if (oldRule) assert.ok(rules.includes(oldRule.replace(retired, retired.toLowerCase())));
 });

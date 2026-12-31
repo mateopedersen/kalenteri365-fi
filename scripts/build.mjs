@@ -1139,7 +1139,13 @@ imageRules.push('/assets/social/2f5ee574e5e598ab8bf5.jpg ' + juneCover + ' 301')
 // Exact bundles reproduced from 1e348ad. Follow the same page-specific
 // stylesheet on each build, never override a currently emitted asset.
 const oldApp = '/assets/runtime/app-ZF62UWMT.js';
-if (artwork.script !== oldApp && !(await fs.readdir(path.join(ASSET, 'runtime'))).includes(path.basename(oldApp))) {
+const bundles = new Set(await fs.readdir(path.join(ASSET, 'runtime')));
+for (const file of [...bundles].sort()) {
+  if (!/^(app|chunk)-[A-Z0-9]{8}\.js$/.test(file) || bundles.has(file.toLowerCase())) continue;
+  imageRules.push('/assets/runtime/' + file.toLowerCase() + ' /assets/runtime/' + file + ' 301');
+}
+if (artwork.script !== oldApp && !bundles.has(path.basename(oldApp))) {
+  if (!bundles.has(path.basename(oldApp).toLowerCase())) imageRules.push(oldApp.toLowerCase() + ' ' + artwork.script + ' 302');
   imageRules.push(oldApp + ' ' + artwork.script + ' 302');
 }
 const oldStyles = {
@@ -1165,6 +1171,8 @@ const recoveredPdfs = [];
 for (const file of (await fs.readdir(path.join(OUT, 'lataukset'))).sort()) {
   if (!/^kalenteri-\d{4}(?:-\d{2})?-metsä\.pdf$/u.test(file.normalize('NFC'))) continue;
   const target = encodeURI('/lataukset/' + file.normalize('NFC'));
+  const misread = Buffer.from(file.normalize('NFC'), 'utf8').toString('latin1');
+  recoveredPdfs.push(encodeURI('/lataukset/' + misread) + ' ' + target + ' 301');
   for (const variant of [target, target.toLowerCase()]) {
     recoveredPdfs.push(`${encodeURI(variant)} ${target} 301`);
   }
