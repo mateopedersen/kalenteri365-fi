@@ -76,3 +76,18 @@ test('Case-folded script paths resolve directly to the same bundle', () => {
   const oldRule = rules.find(line => line.startsWith(retired + ' '));
   if (oldRule) assert.ok(rules.includes(oldRule.replace(retired, retired.toLowerCase())));
 });
+
+test('Retired UI chunk is recovered only for identical production bytes',async()=>{
+  const {createHash} = await import('node:crypto');
+  const dist = new URL('../../dist/',import.meta.url);
+  const rules = readFileSync(new URL('_redirects',dist),'utf8').split('\n');
+  const files = readdirSync(new URL('assets/runtime/',dist));
+  const target = 'chunk-4MQ5URLV.js';
+  const identical = files.includes(target) && createHash('sha256')
+    .update(readFileSync(new URL('assets/runtime/'+target,dist)))
+    .digest('hex')==='e7744e33cd463050ed0b33c6dd15a50b01bd641e87e79069d2194f81d376e3e1';
+  for(const name of ['chunk-HPAEJQKN.js','chunk-hpaejqkn.js']){
+    const rule='/assets/runtime/'+name+' /assets/runtime/'+target+' 301';
+    assert.equal(rules.includes(rule),identical&&!files.includes('chunk-HPAEJQKN.js')&&!files.includes(name));
+  }
+});

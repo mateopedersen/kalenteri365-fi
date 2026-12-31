@@ -1144,6 +1144,18 @@ for (const file of [...bundles].sort()) {
   if (!/^(app|chunk)-[A-Z0-9]{8}\.js$/.test(file) || bundles.has(file.toLowerCase())) continue;
   imageRules.push('/assets/runtime/' + file.toLowerCase() + ' /assets/runtime/' + file + ' 301');
 }
+// The archived UI chunk and the production replacement are byte-identical.
+// Never redirect module imports to a changed API, or shadow a re-emitted file.
+const archivedUi = 'chunk-HPAEJQKN.js';
+const replacementUi = 'chunk-4MQ5URLV.js';
+if (!bundles.has(archivedUi) && bundles.has(replacementUi)) {
+  const bytes = await fs.readFile(path.join(ASSET, 'runtime', replacementUi));
+  if (createHash('sha256').update(bytes).digest('hex') === 'e7744e33cd463050ed0b33c6dd15a50b01bd641e87e79069d2194f81d376e3e1') {
+    for (const file of [archivedUi, archivedUi.toLowerCase()]) {
+      if (!bundles.has(file)) imageRules.push('/assets/runtime/' + file + ' /assets/runtime/' + replacementUi + ' 301');
+    }
+  }
+}
 if (artwork.script !== oldApp && !bundles.has(path.basename(oldApp))) {
   if (!bundles.has(path.basename(oldApp).toLowerCase())) imageRules.push(oldApp.toLowerCase() + ' ' + artwork.script + ' 302');
   imageRules.push(oldApp + ' ' + artwork.script + ' 302');
