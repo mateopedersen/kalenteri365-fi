@@ -26,7 +26,7 @@ test('Double-escaped forest PDF requests land directly on existing originals', (
     const pdf = encodeURI(`/lataukset/${stem}.pdf`);
     assert.ok(rules.includes(`${encodeURI(pdf.toLowerCase())} ${pdf} 301`));
     assert.ok(rules.includes(`${encodeURI(pdf)} ${pdf} 301`));
-    assert.ok(rules.includes(pdf.replace('%C3%A4', '%C3%83%C2%A4') + ' ' + pdf + ' 301'));
+    assert.ok(rules.includes(pdf.replaceAll('%C3%A4', '%C3%83%C2%A4') + ' ' + pdf + ' 301'));
     assert.ok(!rules.some(line => line.startsWith(pdf + ' ')));
     assert.equal(readFileSync(new URL(pdf.slice(1), dist)).subarray(0, 5).toString(), '%PDF-');
   }
