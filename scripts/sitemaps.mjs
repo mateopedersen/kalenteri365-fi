@@ -113,6 +113,6 @@ export async function writeSitemaps({out, pages, photos = [], downloadVersion = 
   await fs.writeFile(path.join(out, 'sitemap.xml'), sitemap.xml);
   await fs.writeFile(path.join(out, 'sitemap-images.xml'), imageXML);
   await fs.writeFile(path.join(out, 'sitemap-index.xml'), indexXML);
-  await fs.writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap-index.xml\n`);
+  await fs.writeFile(path.join(out, 'robots.txt'), `User-agent: tphotobot\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap-index.xml\n`);
   return {pages: sitemap.urls.length, imagePages: imageEntries.length, images: imageCount, uniqueImages: checkedImages.size};
 }

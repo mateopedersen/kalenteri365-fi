@@ -7,6 +7,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,7 +98,10 @@ check(len(children) == 2 and set(children) == {ORIGIN+'/sitemap.xml', ORIGIN+'/s
 robots = (OUT / 'robots.txt').read_text()
 discoverable = re.findall(r'^Sitemap:\s*(\S+)\s*$', robots, re.M | re.I)
 check(discoverable == [ORIGIN+'/sitemap-index.xml'], 'robots.txt', 'Single sitemap index discovery address')
-check(not re.search(r'^Disallow:\s*/\s*$', robots, re.M | re.I), 'robots.txt', 'Crawling is allowed')
+robots_parser = RobotFileParser()
+robots_parser.parse(robots.splitlines())
+check(all(robots_parser.can_fetch(agent, ORIGIN + '/') for agent in ('Googlebot', 'bingbot', '*')), 'robots.txt', 'Public crawling is allowed')
+check(not robots_parser.can_fetch('tphotobot', ORIGIN + '/'), 'robots.txt', 'Image crawler is excluded')
 
 class NoRedirects(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, msg, headers, newurl):
